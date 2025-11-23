@@ -1,0 +1,561 @@
+/* =====================
+      Variables
+========================= */
+/* =====================
+      Reset & Base
+========================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #0a0a0a;
+  color: #cccccc;
+  font-family: "Lato", sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)), url("https://www.transparenttextures.com/patterns/stardust.png");
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Cinzel", serif;
+  color: #e0e0e0;
+  line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s ease;
+}
+a:hover {
+  color: #b30000;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container, .header__container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* =====================
+      Utilities & Mixins
+========================= */
+.text-red {
+  color: #b30000;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1.5rem;
+  font-family: "Lato", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border: 1px solid #b30000;
+  background: transparent;
+  color: #e0e0e0;
+}
+.btn--primary {
+  background: #b30000;
+  color: white;
+}
+.btn--primary:hover {
+  background: maroon;
+}
+.btn--small {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  background: #333;
+  border: none;
+}
+
+.shard-mask {
+  clip-path: polygon(5% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
+  transition: clip-path 0.3s ease;
+}
+.shard-mask:hover {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* =====================
+      Header
+========================= */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1rem 0;
+}
+.header__container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.header__brand-name {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  margin-left: 0.5rem;
+  color: #e0e0e0;
+  letter-spacing: 2px;
+}
+.header__logo {
+  display: flex;
+  align-items: center;
+}
+.header__logo img {
+  height: 30px;
+  width: 30px;
+}
+.header__toggle {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+@media (min-width: 768px) {
+  .header__toggle {
+    display: none;
+  }
+}
+.header__nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: black;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s ease;
+}
+.header__nav.active {
+  transform: scaleY(1);
+}
+@media (min-width: 768px) {
+  .header__nav {
+    position: static;
+    transform: none;
+    background: none;
+    width: auto;
+  }
+}
+.header__menu {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  padding: 1.5rem;
+}
+@media (min-width: 768px) {
+  .header__menu {
+    flex-direction: row;
+    padding: 0;
+    gap: 1.5rem;
+  }
+}
+.header__link {
+  font-family: "Lato", sans-serif;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  padding: 0.5rem;
+  display: block;
+}
+
+/* =====================
+      Hero Section
+========================= */
+.hero {
+  position: relative;
+  height: 80vh;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: url("https://images.unsplash.com/photo-1509024644558-2f56ce76c490?auto=format&fit=crop&w=1920&q=80") no-repeat center/cover;
+  margin-bottom: 3rem;
+}
+.hero__bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), #0a0a0a);
+}
+.hero__content {
+  position: relative;
+  z-index: 2;
+  padding: 1rem;
+}
+.hero__preheader {
+  display: block;
+  font-size: 0.75rem;
+  color: #b30000;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+.hero__title {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+@media (min-width: 768px) {
+  .hero__title {
+    font-size: 4rem;
+  }
+}
+.hero__sub {
+  font-size: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+/* =====================
+      Variables
+========================= */
+/* =====================
+      Shared Section
+========================= */
+.section {
+  padding: 3rem 0;
+}
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #b30000;
+  position: relative;
+}
+.section-title::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 2px;
+  background: #e0e0e0;
+  margin: 0.5rem auto 0;
+}
+.section-text {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+  color: #777;
+}
+
+/* =====================
+      News Section
+========================= */
+.news {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.news__grid {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 768px) {
+  .news__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.news .news-item {
+  background: #1a1a1a;
+  padding: 1rem;
+  border-left: 2px solid #b30000;
+}
+.news .news-item h4 {
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+.news .news-item p {
+  font-size: 0.75rem;
+  color: #777;
+}
+
+/* =====================
+      Timeline
+========================= */
+.timeline {
+  position: relative;
+  padding: 3rem 0;
+  overflow: hidden;
+}
+.timeline__spine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(-50%);
+  z-index: 0;
+  display: none;
+}
+@media (min-width: 768px) {
+  .timeline__spine {
+    display: block;
+  }
+}
+.timeline__block {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 3rem;
+  width: 100%;
+  padding: 1.5rem;
+}
+@media (min-width: 768px) {
+  .timeline__block {
+    width: 45%;
+  }
+}
+@media (min-width: 768px) {
+  .timeline__block--left {
+    margin-left: auto;
+    margin-right: 55%;
+    text-align: right;
+  }
+}
+@media (min-width: 768px) {
+  .timeline__block--right {
+    margin-left: 55%;
+    margin-right: auto;
+  }
+}
+.timeline__highlight {
+  text-align: center;
+  margin: 3rem 0;
+  position: relative;
+  z-index: 2;
+}
+.timeline__highlight .highlight-date {
+  background: #b30000;
+  display: inline-flex;
+  flex-direction: column;
+  padding: 1rem;
+  color: white;
+  font-weight: bold;
+  margin-bottom: -20px;
+  position: relative;
+  z-index: 3;
+}
+.timeline__highlight .highlight-date__day {
+  font-size: 2rem;
+  line-height: 1;
+}
+.timeline__highlight .highlight-image {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.content-card {
+  padding: 1rem;
+}
+.content-card__meta {
+  display: block;
+  font-size: 0.75rem;
+  color: #777;
+  margin-bottom: 0.25rem;
+}
+.content-card__date {
+  margin-bottom: 1rem;
+}
+
+.handwritten-title {
+  font-family: "Brush Script MT", cursive;
+  font-size: 2rem;
+  transform: rotate(-5deg);
+  color: #fff;
+  margin-bottom: 1.5rem;
+}
+
+.icon-feature {
+  text-align: center;
+}
+.icon-feature__circle {
+  width: 100px;
+  height: 100px;
+  border: 2px solid #cccccc;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin: 0 auto 0.5rem;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* =====================
+      Character || DLC
+========================= */
+.character-spotlight {
+  padding: 3rem 0;
+  background: linear-gradient(to right, #000, #111);
+}
+.character-spotlight__content {
+  text-align: center;
+}
+@media (min-width: 768px) {
+  .character-spotlight__content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: left;
+  }
+}
+.character-spotlight__name {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+.character-spotlight__sub {
+  margin-bottom: 1rem;
+}
+
+.dlc-section {
+  padding: 3rem 0;
+  background: black;
+}
+
+.dlc-grid {
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 768px) {
+  .dlc-grid {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+.dlc-info {
+  font-family: "Cinzel", serif;
+  margin-right: 2rem;
+  margin-bottom: 1.5rem;
+}
+.dlc-info .dlc-count {
+  font-size: 4rem;
+  display: block;
+  line-height: 1;
+  color: #b30000;
+}
+.dlc-info .dlc-label {
+  font-size: 1.25rem;
+  color: #777;
+}
+
+.dlc-list {
+  list-style: none;
+}
+.dlc-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #333;
+  font-size: 0.875rem;
+  letter-spacing: 1px;
+}
+
+/* =====================
+   Review Section
+========================= */
+.reviews-grid {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 768px) {
+  .reviews-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.reviews-grid .review-card {
+  background: #111;
+  padding: 1.5rem;
+  border: 1px solid #333;
+}
+.reviews-grid .review-card p {
+  font-style: italic;
+  margin-bottom: 0.5rem;
+}
+.reviews-grid .review-card span {
+  color: #b30000;
+  font-weight: bold;
+}
+
+/* =====================
+   Submit Section
+========================= */
+.contact-box {
+  text-align: center;
+  background: #1a1a1a;
+  padding: 2rem;
+  border: 1px solid #b30000;
+}
+.contact-box form {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.contact-box form input {
+  padding: 0.5rem;
+  background: black;
+  border: 1px solid #555;
+  color: white;
+}
+@media (min-width: 768px) {
+  .contact-box form {
+    flex-direction: row;
+  }
+}
+
+/* =====================
+      Variables
+========================= */
+/* =====================
+      Footer
+========================= */
+.footer {
+  background: black;
+  padding: 2rem 0;
+  border-top: 1px solid #333;
+}
+.footer__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+@media (min-width: 768px) {
+  .footer__content {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+.footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "Cinzel", serif;
+}
+.footer__links a {
+  margin: 0 0.5rem;
+  font-size: 0.875rem;
+  color: #777;
+}
+.footer__copy {
+  font-size: 0.75rem;
+  color: #555;
+}
+
+/*# sourceMappingURL=output.css.map */

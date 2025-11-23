@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Style Sheet -->
+    <link rel="stylesheet" href="css/output.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Title -->
+    <title>Shadow Rift | The Void is Calling</title>
+    
+    <!-- 
+      ASSUMPTIONS & CONTENT SOURCE:
+      - Content loaded from assets/content.json (simulated in script for static preview).
+      - Layout extrapolates the "floating island" verticality of the reference.
+      - Missing sections (About, Review, Contact) generated as per requirements.
+    -->
+</head>
+<body>
+
+    <!-- =====================
+            Navigation
+    ========================== -->
+    <header class="header">
+        <div class="header__container">
+            <a href="#" class="header__logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5">
+                    <circle cx="50" cy="50" r="40" stroke="#fff" stroke-opacity="0.8" />
+                    <path d="M50 10 L50 90 M10 50 L90 50" stroke="#b30000" stroke-linecap="round" />
+                    <path d="M20 20 L80 80 M80 20 L20 80" stroke="#b30000" stroke-width="2" />
+                </svg>
+                <span class="header__brand-name">SHADOW RIFT</span>
+            </a>
+            <button class="header__toggle" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav class="header__nav">
+                <ul class="header__menu">
+                    <li><a href="#news" class="header__link">News</a></li>
+                    <li><a href="#features" class="header__link">Features</a></li>
+                    <li><a href="#media" class="header__link">Media</a></li>
+                    <li><a href="#contact" class="header__link">Join</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <!-- =====================
+                Hero Section
+        ========================== -->
+        <section class="hero">
+            <div class="hero__bg-overlay"></div>
+            <div class="hero__content">
+                <span class="hero__preheader" id="hero-pre">Sony Computer Entertainment Presents</span>
+                <h1 class="hero__title" id="hero-title">DOWNLOAD BETA THIS SUMMER</h1>
+                <p class="hero__sub" id="hero-sub">PlayStation 5 Exclusive</p>
+                <a href="#" class="btn btn--primary" id="hero-cta">Enter the Rift</a>
+            </div>
+        </section>
+
+        <!-- =====================
+                About
+        ========================== -->
+        <!-- Added due to missing section in reference -->
+        <section class="section about-gen">
+            <div class="container">
+                <h2 class="section-title" id="about-title">About Shadow Rift</h2>
+                <p class="section-text" id="about-text">Loading...</p>
+            </div>
+        </section>
+
+        <!-- =====================
+              News / Updates
+        ========================== -->
+        <section class="news" id="news">
+            <div class="container news__grid" id="news-grid">
+                <!-- News Items Injected JS -->
+            </div>
+        </section>
+
+        <!-- =====================
+           Timeline / Resource
+        ========================== -->
+        <section class="timeline">
+            <div class="timeline__spine"></div>
+            
+            <!-- Event Block -->
+            <div class="timeline__block timeline__block--left">
+                <div class="content-card">
+                    <span class="content-card__meta">RESOURCES</span>
+                    <h3 class="content-card__date">JANUARY 02, 2025</h3>
+                    <div class="content-card__image-wrapper shard-mask">
+                        <img src="images/top section.jpg" alt="Resource Map" class="content-card__img">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Date Highlight -->
+            <div class="timeline__highlight">
+                <div class="highlight-date">
+                    <span class="highlight-date__day">23</span>
+                    <span class="highlight-date__month">NOV</span>
+                    <span class="highlight-date__year">2025</span>
+                </div>
+                <div class="highlight-image shard-mask">
+                    <img src="images/void witch.png" alt="Fire Sorceress">
+                </div>
+            </div>
+
+            <!-- Features ZigZag -->
+            <div class="timeline__block timeline__block--right" id="features">
+                <h2 class="handwritten-title">Explore Diverse<br>Environments</h2>
+                <div class="icon-feature">
+                    <div class="icon-feature__circle">
+                        <i class="fa-solid fa-dragon"></i>
+                    </div>
+                    <p class="icon-feature__text">Wizard & Dark Vortex Force 97%</p>
+                </div>
+            </div>
+
+            <div class="timeline__block timeline__block--left">
+                <div class="text-block">
+                    <h3 class="text-block__title">Super Wizard</h3>
+                    <p class="text-block__desc">Epic action on a galactic scale. When a trip to a remote cabin leaves eight friends stranded...</p>
+                    <span class="btn btn--small">MUTATIONS AND SKILLS</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =====================
+              Media
+        ========================== -->
+        <section class="media" id="media">
+            <div class="container">
+                <div class="media__wrapper shard-mask">
+                    <img src="https://placehold.co/800x450/000/fff?text=Gameplay+Trailer" alt="Trailer" class="media__thumb">
+                    <div class="media__overlay">
+                        <i class="fa-solid fa-play media__play-icon"></i>
+                        <h3 class="media__title">EVIL ANGEL WARFARE</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================
+             Character
+        ========================== -->
+        <section class="character-spotlight">
+            <div class="container">
+                <div class="character-spotlight__content">
+                    <h2 class="character-spotlight__name">WAR<span class="text-red">TRUE</span></h2>
+                    <p class="character-spotlight__sub">Following is the design of our case. Each customer's web-site is tailor-made.</p>
+                    <img src="https://placehold.co/400x600/111/444?text=Warrior" alt="Warrior Character" class="character-spotlight__img shard-mask">
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================
+                DLC List
+        ========================== -->
+        <section class="dlc-section">
+            <div class="container dlc-grid">
+                <div class="dlc-info">
+                    <span class="dlc-count">16</span>
+                    <span class="dlc-label">FREE<br>DLCs</span>
+                </div>
+                <ul class="dlc-list" id="dlc-list">
+                    <!-- Injected via JS -->
+                </ul>
+            </div>
+        </section>
+
+        <!-- =====================
+            Feature Highlight (Conjuring)
+        ========================== -->
+        <section class="highlight-media">
+            <div class="container">
+                <div class="highlight-card shard-mask">
+                    <img src="https://placehold.co/600x800/300/b30000?text=THE+CONJURING" alt="The Conjuring DLC">
+                    <div class="highlight-card__overlay">
+                        <h2>THE CONJURING</h2>
+                        <i class="fa-regular fa-circle-play"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================
+                Reviews
+        ========================== -->
+        <section class="section reviews-gen">
+            <div class="container">
+                <h2 class="section-title">Player Echoes</h2>
+                <div class="reviews-grid" id="reviews-grid">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================
+                Contact
+        ========================== -->
+        <section class="section contact-gen" id="contact">
+            <div class="container contact-box">
+                <h2 class="section-title">Join the Rift</h2>
+                <p>Subscribe for exclusive loot drops and beta access.</p>
+                <form class="contact-form">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit" class="btn btn--primary">SUMMON</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================
+           Footer
+    ========================== -->
+    <footer class="footer">
+        <div class="container footer__content">
+            <div class="footer__brand">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5">
+                    <circle cx="50" cy="50" r="40" stroke="#fff" stroke-opacity="0.8" />
+                    <path d="M50 10 L50 90 M10 50 L90 50" stroke="#b30000" stroke-linecap="round" />
+                    <path d="M20 20 L80 80 M80 20 L20 80" stroke="#b30000" stroke-width="2" />
+                </svg>
+                <span>SHADOW RIFT</span>
+            </div>
+            <div class="footer__links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Support</a>
+            </div>
+            <div class="footer__copy">
+                &copy; 2025 Shadow Rift Studios. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script/script.js" defer></script>
+</body>
+</html>

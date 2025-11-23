@@ -1,0 +1,76 @@
+/* =====================
+      Variables
+========================= */
+// Colors
+$color-primary: #0a0a0a; // Deep Black
+$color-secondary: #e0e0e0; // Off White
+$color-accent: #b30000; // Blood Red
+$color-dark-grey: #1a1a1a;
+$color-text: #cccccc;
+$color-muted: #777;
+
+// Spacing Scale
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 1rem;
+$space-4: 1.5rem;
+$space-5: 2rem;
+$space-6: 3rem;
+$space-section: 4rem;
+
+// Typography
+$font-serif: 'Cinzel', serif;
+$font-sans: 'Lato', sans-serif;
+
+$font-xs: 0.75rem;
+$font-sm: 0.875rem;
+$font-base: 1rem;
+$font-lg: 1.25rem;
+$font-xl: 1.5rem;
+$font-2xl: 2rem;
+$font-3xl: 3rem;
+
+// Breakpoints
+$break-sm: 480px;
+$break-md: 768px;
+$break-lg: 1024px;
+$break-xl: 1280px;
+
+/* =====================
+      Footer
+========================= */
+.footer {
+    background: black;
+    padding: $space-5 0;
+    border-top: 1px solid #333;
+    
+    &__content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: $space-4;
+        
+        @media(min-width: $break-md) {
+            flex-direction: row;
+            justify-content: space-between;
+        }
+    }
+    
+    &__brand {
+        display: flex;
+        align-items: center;
+        gap: $space-2;
+        font-family: $font-serif;
+    }
+    
+    &__links a {
+        margin: 0 $space-2;
+        font-size: $font-sm;
+        color: $color-muted;
+    }
+    
+    &__copy {
+        font-size: $font-xs;
+        color: #555;
+    }
+}

@@ -1,0 +1,76 @@
+{
+  "brand": {
+    "name": "Shadow Rift",
+    "tagline": "The Void is Calling"
+  },
+  "nav": [
+    { "label": "News", "link": "#news" },
+    { "label": "Features", "link": "#features" },
+    { "label": "Media", "link": "#media" },
+    { "label": "Community", "link": "#community" }
+  ],
+  "hero": {
+    "preheader": "Sony Computer Entertainment Presents",
+    "headline": "DOWNLOAD BETA THIS SUMMER",
+    "subhead": "PlayStation 5 Exclusive",
+    "cta": "Enter the Rift"
+  },
+  "news": [
+    { "title": "Servers Online", "desc": "The void gates have opened for early access players." },
+    { "title": "Patch 1.02 Live", "desc": "Balancing changes for the Void Walker class." },
+    { "title": "Wait for It", "desc": "A new threat emerges from the deep abyss." }
+  ],
+  "timeline": {
+    "date": "23 OCT 2025",
+    "event": "The Awakening",
+    "desc": "Resources depleted. The rift opens. Humanity's last stand begins now."
+  },
+  "features": {
+    "envTitle": "Explore Broken Worlds",
+    "envDesc": "Navigate the shattered remnants of Earth, suspended in the gravity of the Rift.",
+    "wizardTitle": "Void Walker",
+    "wizardDesc": "Harness gravity and dark energy to traverse the floating isles.",
+    "warfareTitle": "Rift Warfare",
+    "warfareDesc": "Top tier PvP combat in zero-g environments."
+  },
+  "security": {
+    "title": "Secure Your Soul",
+    "points": [
+      "Link your neural account for cross-play save data.",
+      "Enable 2FA to protect your inventory from hackers."
+    ]
+  },
+  "dlc": {
+    "count": "16 FREE",
+    "label": "EXPANSIONS",
+    "list": [
+      "THE ABYSS",
+      "LOST SOULS",
+      "GRAVITY WELL",
+      "DARK MATTER ARMOR",
+      "VOID WALKER SET",
+      "ECHOES OF TIME"
+    ]
+  },
+  "media": {
+    "featuredTitle": "THE SUMMONING",
+    "overlayText": "Watch the cinematic trailer"
+  },
+  "character": {
+    "name": "Kaelen The Lost",
+    "desc": "Master the blade and the dark arts. A warrior born from the rift itself."
+  },
+  "generated": {
+    "aboutTitle": "About Shadow Rift",
+    "aboutText": "Shadow Rift is a next-gen action RPG developed by Void Studios. Experience a narrative-driven journey through a fragmented world where physics are broken and magic is real.",
+    "reviewsTitle": "Player Echoes",
+    "reviews": [
+      { "user": "GamerX_99", "text": "Visually stunning and brutally difficult. 10/10." },
+      { "user": "RiftWalker", "text": "The combat system is fluid and the world design is insane." }
+    ],
+    "contactTitle": "Join the Rift",
+    "contactDesc": "Subscribe for exclusive loot drops.",
+    "contactBtn": "Summon"
+  }
+}
+

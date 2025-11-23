@@ -1,0 +1,315 @@
+/* =====================
+      Variables
+========================= */
+// Colors
+$color-primary: #0a0a0a; // Deep Black
+$color-secondary: #e0e0e0; // Off White
+$color-accent: #b30000; // Blood Red
+$color-dark-grey: #1a1a1a;
+$color-text: #cccccc;
+$color-muted: #777;
+
+// Spacing Scale
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 1rem;
+$space-4: 1.5rem;
+$space-5: 2rem;
+$space-6: 3rem;
+$space-section: 4rem;
+
+// Typography
+$font-serif: 'Cinzel', serif;
+$font-sans: 'Lato', sans-serif;
+
+$font-xs: 0.75rem;
+$font-sm: 0.875rem;
+$font-base: 1rem;
+$font-lg: 1.25rem;
+$font-xl: 1.5rem;
+$font-2xl: 2rem;
+$font-3xl: 3rem;
+
+// Breakpoints
+$break-sm: 480px;
+$break-md: 768px;
+$break-lg: 1024px;
+$break-xl: 1280px;
+
+/* =====================
+      Shared Section
+========================= */
+.section {
+    padding: $space-6 0;
+    
+    &-title {
+        text-align: center;
+        font-size: $font-2xl;
+        margin-bottom: $space-4;
+        color: $color-accent;
+        position: relative;
+        
+        &::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background: $color-secondary;
+            margin: $space-2 auto 0;
+        }
+    }
+    
+    &-text {
+        text-align: center;
+        max-width: 600px;
+        margin: 0 auto;
+        color: $color-muted;
+    }
+}
+
+/* =====================
+      News Section
+========================= */
+.news {
+    padding: $space-4 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    
+    &__grid {
+        display: grid;
+        gap: $space-3;
+        @media(min-width: $break-md) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    .news-item {
+        background: $color-dark-grey;
+        padding: $space-3;
+        border-left: 2px solid $color-accent;
+        
+        h4 { font-size: $font-sm; margin-bottom: $space-1; }
+        p { font-size: $font-xs; color: $color-muted; }
+    }
+}
+
+/* =====================
+      Timeline
+========================= */
+.timeline {
+    position: relative;
+    padding: $space-6 0;
+    overflow: hidden;
+
+    &__spine {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: rgba(255,255,255,0.1);
+        transform: translateX(-50%);
+        z-index: 0;
+        display: none;
+        @media(min-width: $break-md) { display: block; }
+    }
+
+    &__block {
+        position: relative;
+        z-index: 1;
+        margin-bottom: $space-6;
+        width: 100%;
+        padding: $space-4;
+        @media(min-width: $break-md) {
+            width: 45%;
+        }
+        
+        &--left {
+            
+            @media(min-width: $break-md) { 
+                margin-left: auto; 
+                margin-right: 55%; 
+                text-align: right; 
+            }
+        }
+        &--right {
+            @media(min-width: $break-md) { 
+                margin-left: 55%; 
+                margin-right: auto; 
+            }
+        }
+    }
+
+    &__highlight {
+        text-align: center;
+        margin: $space-6 0;
+        position: relative;
+        z-index: 2;
+        
+        .highlight-date {
+            background: $color-accent;
+            display: inline-flex;
+            flex-direction: column;
+            padding: $space-3;
+            color: white;
+            font-weight: bold;
+            margin-bottom: -20px;
+            position: relative;
+            z-index: 3;
+            
+            &__day { font-size: $font-2xl; line-height: 1; }
+        }
+        
+        .highlight-image {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+    }
+}
+
+.content-card {
+    padding: $space-3;
+    
+    &__meta {
+        display: block;
+        font-size: $font-xs;
+        color: $color-muted;
+        margin-bottom: $space-1;
+    }
+    
+    &__date {
+        margin-bottom: $space-3;
+    }
+}
+
+.handwritten-title {
+    font-family: 'Brush Script MT', cursive;
+    font-size: $font-2xl;
+    transform: rotate(-5deg);
+    color: #fff;
+    margin-bottom: $space-4;
+}
+
+.icon-feature {
+    text-align: center;
+    &__circle {
+        width: 100px;
+        height: 100px;
+        border: 2px solid $color-text;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: $font-2xl;
+        margin: 0 auto $space-2;
+        background: rgba(0,0,0,0.5);
+    }
+}
+
+/* =====================
+      Character || DLC
+========================= */
+.character-spotlight {
+    padding: $space-6 0;
+    background: linear-gradient(to right, #000, #111);
+    
+    &__content {
+        text-align: center;
+        @media(min-width: $break-md) {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: $space-4;
+            text-align: left;
+        }
+    }
+    
+    &__name {
+        font-size: $font-3xl;
+        margin-bottom: $space-2;
+    }
+
+    &__sub {
+        margin-bottom: $space-3;
+    }
+}
+
+.dlc-section {
+    padding: $space-6 0;
+    background: black;
+}
+
+.dlc-grid {
+    display: flex;
+    flex-direction: column;
+    @media(min-width: $break-md) {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+}
+
+.dlc-info {
+    font-family: $font-serif;
+    margin-right: $space-5;
+    margin-bottom: $space-4;
+    
+    .dlc-count { font-size: 4rem; display: block; line-height: 1; color: $color-accent; }
+    .dlc-label { font-size: $font-lg; color: $color-muted; }
+}
+
+.dlc-list {
+    list-style: none;
+    li {
+        padding: $space-2 0;
+        border-bottom: 1px solid #333;
+        font-size: $font-sm;
+        letter-spacing: 1px;
+    }
+}
+
+/* =====================
+   Review Section
+========================= */
+.reviews-grid {
+    display: grid;
+    gap: $space-3;
+    @media(min-width: $break-md) { grid-template-columns: 1fr 1fr; }
+    
+    .review-card {
+        background: #111;
+        padding: $space-4;
+        border: 1px solid #333;
+        p { font-style: italic; margin-bottom: $space-2; }
+        span { color: $color-accent; font-weight: bold; }
+    }
+}
+
+/* =====================
+   Submit Section
+========================= */
+.contact-box {
+    text-align: center;
+    background: $color-dark-grey;
+    padding: $space-5;
+    border: 1px solid $color-accent;
+    
+    form {
+        margin-top: $space-4;
+        display: flex;
+        flex-direction: column;
+        gap: $space-2;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+        
+        input {
+            padding: $space-2;
+            background: black;
+            border: 1px solid #555;
+            color: white;
+        }
+        
+        @media(min-width: $break-md) {
+            flex-direction: row;
+        }
+    }
+}

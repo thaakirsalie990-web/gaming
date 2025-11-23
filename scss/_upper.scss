@@ -1,0 +1,255 @@
+/* =====================
+      Variables
+========================= */
+// Colors
+$color-primary: #0a0a0a; // Deep Black
+$color-secondary: #e0e0e0; // Off White
+$color-accent: #b30000; // Blood Red
+$color-dark-grey: #1a1a1a;
+$color-text: #cccccc;
+$color-muted: #777;
+
+// Spacing Scale
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 1rem;
+$space-4: 1.5rem;
+$space-5: 2rem;
+$space-6: 3rem;
+$space-section: 4rem;
+
+// Typography
+$font-serif: 'Cinzel', serif;
+$font-sans: 'Lato', sans-serif;
+
+$font-xs: 0.75rem;
+$font-sm: 0.875rem;
+$font-base: 1rem;
+$font-lg: 1.25rem;
+$font-xl: 1.5rem;
+$font-2xl: 2rem;
+$font-3xl: 3rem;
+
+// Breakpoints
+$break-sm: 480px;
+$break-md: 768px;
+$break-lg: 1024px;
+$break-xl: 1280px;
+
+/* =====================
+      Reset & Base
+========================= */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: $color-primary;
+    color: $color-text;
+    font-family: $font-sans;
+    line-height: 1.6;
+    overflow-x: hidden;
+    background-image: 
+        linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.9)),
+        url('https://www.transparenttextures.com/patterns/stardust.png');
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: $font-serif;
+    color: $color-secondary;
+    line-height: 1.5;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease;
+    &:hover { color: $color-accent; }
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 $space-3;
+}
+
+/* =====================
+      Utilities & Mixins
+========================= */
+.text-red { color: $color-accent; }
+
+.btn {
+    display: inline-block;
+    padding: $space-2 $space-4;
+    font-family: $font-sans;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border: 1px solid $color-accent;
+    background: transparent;
+    color: $color-secondary;
+    
+    &--primary {
+        background: $color-accent;
+        color: white;
+        &:hover { background: darken($color-accent, 10%); }
+    }
+
+    &--small {
+        font-size: $font-xs;
+        padding: $space-1 $space-2;
+        background: #333;
+        border: none;
+    }
+}
+
+// The Shard Mask Effect to mimic broken earth
+.shard-mask {
+    clip-path: polygon(5% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
+    transition: clip-path 0.3s ease;
+    &:hover {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+}
+
+/* =====================
+      Header
+========================= */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(0,0,0,0.9);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: $space-3 0;
+
+    &__container {
+        @extend .container;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    &__brand-name {
+        font-family: $font-serif;
+        font-weight: 700;
+        margin-left: $space-2;
+        color: $color-secondary;
+        letter-spacing: 2px;
+    }
+
+    &__logo {
+        display: flex;
+        align-items: center;
+        img { height: 30px; width: 30px; }
+    }
+
+    &__toggle {
+        background: none;
+        border: none;
+        color: white;
+        font-size: $font-xl;
+        cursor: pointer;
+        @media(min-width: $break-md) { display: none; }
+    }
+
+    &__nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: black;
+        transform: scaleY(0);
+        transform-origin: top;
+        transition: transform 0.3s ease;
+        
+        &.active { transform: scaleY(1); }
+
+        @media(min-width: $break-md) {
+            position: static;
+            transform: none;
+            background: none;
+            width: auto;
+        }
+    }
+
+    &__menu {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        padding: $space-4;
+
+        @media(min-width: $break-md) {
+            flex-direction: row;
+            padding: 0;
+            gap: $space-4;
+        }
+    }
+
+    &__link {
+        font-family: $font-sans;
+        text-transform: uppercase;
+        font-size: $font-sm;
+        padding: $space-2;
+        display: block;
+    }
+}
+
+/* =====================
+      Hero Section
+========================= */
+.hero {
+    position: relative;
+    height: 80vh;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: url('https://images.unsplash.com/photo-1509024644558-2f56ce76c490?auto=format&fit=crop&w=1920&q=80') no-repeat center/cover;
+    margin-bottom: $space-6;
+
+    &__bg-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(0,0,0,0.3), $color-primary);
+    }
+
+    &__content {
+        position: relative;
+        z-index: 2;
+        padding: $space-3;
+    }
+
+    &__preheader {
+        display: block;
+        font-size: $font-xs;
+        color: $color-accent;
+        margin-bottom: $space-2;
+        text-transform: uppercase;
+    }
+
+    &__title {
+        font-size: $font-2xl;
+        margin-bottom: $space-2;
+        text-transform: uppercase;
+        @media(min-width: $break-md) { font-size: 4rem; }
+    }
+
+    &__sub {
+        font-size: $font-lg;
+        margin-bottom: $space-4;
+    }
+}
